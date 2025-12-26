@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dice Roller</title>
+
+    <style>
+       body{
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    font-family: Arial, sans-serif;
+}
+
+h1{
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.dice-container{
+    background: #fff;
+    border-radius: 20px;
+    padding: 30px 40px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#dice-image{
+    height: 180px;
+    object-fit: contain;
+    transition: transform 0.4s ease;
+}
+
+.dice-container:active #dice-image{
+    transform: rotate(360deg) scale(1.1);
+}
+
+#roll-button{
+    margin-top: 25px;
+    background: #667eea;
+    color: #fff;
+    font-size: 18px;
+    padding: 10px 30px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#roll-button:hover{
+    background: #764ba2;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+#roll-button:active{
+    transform: scale(0.95);
+}
+
+#result{
+    margin-top: 20px;
+    font-size: 18px;
+    color: #333;
+    font-weight: bold;
+}
+
+    </style>
+</head>
+
+<body>
+    <h1>Dice Roller</h1>
+
+    <div class="dice-container">
+        <img src="default.png" alt="Dice" id="dice-image"/>
+        <button id="roll-button" onclick="rollDice()">Roll</button>
+        <p id="result"></p>
+    </div>
+
+    <script>
+        function rollDice() {
+            const imgElement = document.getElementById("dice-image");
+            const resultElement = document.getElementById("result");
+
+            const randomNum = Math.floor(Math.random() * 6) + 1;
+
+            resultElement.innerText = `Hurry! You rolled the dice and got: ${randomNum}`;
+
+            if (randomNum === 1) {
+                imgElement.src = "1.png";
+            } else if (randomNum === 2) {
+                imgElement.src = "2.png";
+            } else if (randomNum === 3) {
+                imgElement.src = "3.png";
+            } else if (randomNum === 4) {
+                imgElement.src = "4.png";
+            } else if (randomNum === 5) {
+                imgElement.src = "5.png";
+            } else {
+                imgElement.src = "6.png";
+            }
+        }
+    </script>
+</body>
+</html>
